@@ -2,16 +2,94 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <style>
       @import "./src/style.css";
     </style>
-    <title>JSDev</title>
+    <title>JJB Dashboard</title>
   </head>
   <body>
-    <h1>Alright. You're set.</h1>
-      <h2 class="tintedBlackLeft">Now build something amazing!</h2>
-      <p>JS in FM is amazing</p>
-    <button type="button">Click Me!</button>
+    <header class="dashboard-header">
+      <div class="header-top">
+        <span class="dashboard-title">JJB Dashboard</span>
+        <div class="mode-toggle">
+          <button class="mode-btn active" data-mode="date-range">Date Range</button>
+          <button class="mode-btn" data-mode="period-comparison">Period Comparison</button>
+        </div>
+      </div>
+
+      <!-- Date Range Panel -->
+      <div class="date-panel" id="panel-date-range">
+        <div class="date-group">
+          <label for="dr-start">Start Date</label>
+          <input type="date" id="dr-start" />
+        </div>
+        <span class="date-arrow">→</span>
+        <div class="date-group">
+          <label for="dr-end">End Date</label>
+          <input type="date" id="dr-end" />
+        </div>
+      </div>
+
+      <!-- Period Comparison Panel -->
+      <div class="date-panel hidden" id="panel-period-comparison">
+        <div class="period-block">
+          <span class="period-label">Period 1</span>
+          <div class="date-group">
+            <label for="p1-start">Start Date</label>
+            <input type="date" id="p1-start" />
+          </div>
+          <span class="date-arrow">→</span>
+          <div class="date-group">
+            <label for="p1-end">End Date</label>
+            <input type="date" id="p1-end" />
+          </div>
+        </div>
+        <span class="period-vs">vs</span>
+        <div class="period-block">
+          <span class="period-label">Period 2</span>
+          <div class="date-group">
+            <label for="p2-start">Start Date</label>
+            <input type="date" id="p2-start" />
+          </div>
+          <span class="date-arrow">→</span>
+          <div class="date-group">
+            <label for="p2-end">End Date</label>
+            <input type="date" id="p2-end" />
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Filter Bar -->
+    <div class="filter-bar">
+      <div class="division-toggle">
+        <button class="div-btn active" data-division="all">All Divisions</button>
+        <button class="div-btn" data-division="rolloff">Roll-Off Division</button>
+      </div>
+
+      <div class="filter-divider"></div>
+
+      <!-- All Divisions reports -->
+      <div class="report-tabs" id="reports-all">
+        <button class="report-btn active" data-report="revenue-customer">Revenue by Customer</button>
+        <button class="report-btn" data-report="revenue-route">Revenue by Route</button>
+        <button class="report-btn" data-report="revenue-driver">Revenue by Driver</button>
+        <button class="report-btn" data-report="avg-revenue-load">Average Revenue per Load</button>
+      </div>
+
+      <!-- Roll-Off Division reports -->
+      <div class="report-tabs hidden" id="reports-rolloff">
+        <button class="report-btn active" data-report="loads-customer">Loads by Customer</button>
+        <button class="report-btn" data-report="load-frequency">Load Frequency by Customer</button>
+      </div>
+
+      <button class="apply-btn" id="apply-btn">Apply</button>
+    </div>
+
+    <main class="dashboard-body">
+      <!-- Dashboard content goes here -->
+    </main>
 
     <script type="module">
       import "./src/index.js";
