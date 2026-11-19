@@ -633,6 +633,7 @@ window.showPeriodComparisonRevenueDriver = function (jsonData) {
 function groupForAvgLoad(records, scope) {
   const map = new Map();
   for (const row of records) {
+    if (row.load !== true) continue;
     let key, labelCols;
     if (scope === "customer") {
       key = String(row.customerId ?? "").trim();
@@ -864,6 +865,7 @@ window.showDateRangeLoadsCustomer = function (jsonData) {
 
   const map = new Map(); // customerId → { name, count }
   for (const row of records) {
+    if (row.load !== true) continue;
     const id = String(row.customerId ?? "").trim();
     const name = String(row.customer ?? "").trim();
     if (map.has(id)) {
@@ -924,6 +926,7 @@ window.showPeriodComparisonLoadsCustomer = function (jsonData) {
   function groupLoads(records) {
     const map = new Map();
     for (const row of records) {
+      if (row.load !== true) continue;
       const id = String(row.customerId ?? "").trim();
       const name = String(row.customer ?? "").trim();
       if (map.has(id)) {
@@ -1037,9 +1040,10 @@ function avgDaysBetweenPulls(sortedDates) {
 function groupLoadFrequency(records) {
   const map = new Map(); // customerId → { name, count, dateMsSet }
   for (const row of records) {
+    if (row.load !== true) continue;
     const id   = String(row.customerId ?? "").trim();
     const name = String(row.customer   ?? "").trim();
-    const d    = parseServiceDate(row.date);
+    const d    = parseServiceDate(row.dateService ?? row.date);
     if (!map.has(id)) map.set(id, { name, count: 0, dateMsSet: new Set() });
     const e = map.get(id);
     e.count++;
@@ -1065,7 +1069,7 @@ function fmtDate(d) {
 
 // ── Date-Range: Load Frequency by Customer (Roll-Off) ───────────
 // FM calls: window.showDateRangeLoadFrequency(jsonData)
-// jsonData — JSON string or flat array of { customerId, customer, date } records
+// jsonData — JSON string or flat array of { customerId, customer, dateService } records
 window.showDateRangeLoadFrequency = function (jsonData) {
   const records = typeof jsonData === "string" ? JSON.parse(jsonData) : jsonData;
   const map     = groupLoadFrequency(records);
